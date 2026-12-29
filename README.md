@@ -1,19 +1,11 @@
-
 # debapps - Bash scripts to simplify Debian Linux app installations.
 
 - These scripts will work with most Debian based Linux distros such as Ubuntu, Kali and Pop!_OS.
 - Includes menu options to both installing and also removing the applications.
 
-### USAGE
+## Quick start
 
-⚠️ **SECURITY WARNING**: Remote script execution methods (Options 1 and 3 below) download and execute code with root privileges. This poses significant security risks. Always review scripts before execution.
-
-Option 1. **(NOT RECOMMENDED - SECURITY RISK)** Remote execution:
-```
-# WARNING: This downloads and executes remote code with sudo privileges
-# Only use if you trust the source and have verified the script content
-sudo bash -c "$(wget -qO- https://raw.githubusercontent.com/bradsec/debapps/main/debapps.sh)"
-```
+⚠️ **SECURITY WARNING**: Remote script execution methods (Options 1 and 3 under [Usage](#usage)) download and execute code with root privileges. This poses significant security risks. Always review scripts before execution.
 
 Option 2. **(RECOMMENDED)** Clone the repo and run locally:
 ```terminal
@@ -23,6 +15,17 @@ git clone https://github.com/bradsec/debapps.git
 less ./debapps/debapps.sh
 # Run the script
 sudo bash ./debapps/debapps.sh
+```
+
+The main menu lets you choose an application category. If a local category script is missing, debapps can download and run it.
+
+## Usage
+
+Option 1. **(NOT RECOMMENDED - SECURITY RISK)** Remote execution:
+```
+# WARNING: This downloads and executes remote code with sudo privileges
+# Only use if you trust the source and have verified the script content
+sudo bash -c "$(wget -qO- https://raw.githubusercontent.com/bradsec/debapps/main/debapps.sh)"
 ```
 
 Option 3. **(NOT RECOMMENDED - SECURITY RISK)** Remote execution of specific scripts:
@@ -93,6 +96,13 @@ Scriptname | Compatability | Applications
 * **UPGRADING** For applications which do not auto-update or update by running `sudo apt update && sudo apt upgrade`, just re-run the install option/script to upgrade the package.
 * Most of the Debian app installers fetch x64 sources, the script sources may need modification to run on other system architecture such as x86 (32-bit) or arm processors.
 
+### Troubleshooting
+
+- If an install fails. Try running the remove app option then try install again. If it continues to fail raise an issue with details including hardware and OS version details.
+- Some GNOME desktop icons may not appear until GNOME is shell is reloaded. Try logging out and back in.
+
+## Development
+
 ### Manifest-driven installers
 
 Shared app metadata lives in `src/app-manifest.sh`. Menu scripts can import `src/templates/apps.tmpl.sh`, call `import_app_manifest`, and then install or remove apps with:
@@ -116,7 +126,20 @@ Manifest installs are recorded in `$HOME/.debapps_config` for the invoking user.
 
 Remaining migration work is mostly for archive and bespoke installers: Postman, Tor Browser fallback handling, and Burp Suite installer validation.
 
-### Troubleshooting
+## Support
 
-- If an install fails. Try running the remove app option then try install again. If it continues to fail raise an issue with details including hardware and OS version details.
-- Some GNOME desktop icons may not appear until GNOME is shell is reloaded. Try logging out and back in.
+If you find this useful, please consider starring the repository. It helps others discover the project. You can also show your support for the development of this project through [Ko-fi](https://ko-fi.com/bradsec).
+
+[Report a problem](https://github.com/bradsec/debapps/issues) with your hardware and OS version.
+
+## Credits and acknowledgements
+
+The [bundled icons](assets/images) represent the following projects. The repository does not identify the individual artists, their pages or the icon licences.
+
+- [Bitwarden](https://github.com/bitwarden/clients) and [KeePassXC](https://github.com/keepassxreboot/keepassxc)
+- [Joplin](https://github.com/laurent22/joplin), [Standard Notes](https://github.com/standardnotes/app) and [Obsidian](https://github.com/obsidianmd/obsidian-releases)
+- Burp Suite Community and Professional by [PortSwigger](https://portswigger.net/)
+
+## Licence
+
+[MIT License](LICENSE)
