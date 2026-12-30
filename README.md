@@ -37,8 +37,8 @@ Missing scripts are no longer downloaded and executed as root.
 ```sh
 ./debapps.sh list
 ./debapps.sh check keepassxc
-sudo ./debapps.sh install keepassxc
-sudo ./debapps.sh update keepassxc
+./debapps.sh install keepassxc
+./debapps.sh update keepassxc
 ```
 
 The list shows IDs, installation formats and managed status. A successful install
@@ -46,15 +46,22 @@ records the app in the invoking user's existing `~/.debapps_config`.
 
 ## Usage
 
-Run `sudo ./debapps.sh` for a menu with installation access. Use arrows or
-j/k, Enter, or a number followed by Enter. Press q to go back or quit.
+Start with `./debapps.sh`. Browsing and source checks run as your user.
+Install, update and remove invoke `sudo` for the selected operation. Enter
+your password at the system prompt if asked. DebApps never reads or stores
+it. Press Ctrl+C to cancel the prompt, then Enter to return to the menu.
+A cached sudo session may skip the prompt. Starting the entire menu
+with `sudo ./debapps.sh` still works.
+
+Use arrows or j/k, Enter, or a number followed by Enter. Press q to go back
+or quit.
 Set `NO_COLOR=1` to disable colour. Category shortcuts such as
 `bash src/noteapps.sh` still work.
 
 ```sh
 ./debapps.sh check
-sudo ./debapps.sh update all
-sudo ./debapps.sh remove keepassxc
+./debapps.sh update all
+./debapps.sh remove keepassxc
 ```
 
 Checks probe HTTPS endpoints, repository keys and indexes, or local APT

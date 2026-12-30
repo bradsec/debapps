@@ -21,15 +21,16 @@ Manage desktop apps on Debian-based systems.
   ./debapps.sh                       Open the menu
   ./debapps.sh list                  Show IDs, formats and managed status
   ./debapps.sh check [ID]            Check one source or the whole catalog
-  sudo ./debapps.sh install ID       Install and record an app
-  sudo ./debapps.sh update ID|all    Refresh managed installs
-  sudo ./debapps.sh remove ID        Remove an app after confirmation
+  ./debapps.sh install ID            Install and record an app
+  ./debapps.sh update ID|all         Refresh managed installs
+  ./debapps.sh remove ID             Remove an app after confirmation
 
 Examples
   ./debapps.sh check joplin
-  sudo ./debapps.sh install joplin
-  sudo ./debapps.sh update all
+  ./debapps.sh install joplin
+  ./debapps.sh update all
 
+Install, update and remove use sudo and may prompt for your password.
 Use --version for the release or --help for this guide.
 HELP
 }
@@ -81,14 +82,22 @@ run_task() {
 batch() (
     local action=$1 id answer failed=0 n=0 task width=0
     shift
+    local target=${1:-}
+    if [[ $action == update && $target == all ]]; then
+        set -- "${tracked[@]}"
+    fi
     if (( ! $# )); then
         print_message INFO 'No managed apps. Use install ID first.'
         return 0
     fi
     if [[ $action != check ]]; then
         if (( EUID != 0 )); then
-            print_message FAIL "Run sudo ./debapps.sh $action ${1} or reopen the menu with sudo."
-            return 1
+            if ! command -v sudo >/dev/null; then
+                print_message FAIL 'Install sudo or run DebApps as root to change applications.'
+                return 1
+            fi
+            print_message INFO "DebApps needs administrator privileges to $action ${APP_NAME[$target]:-all managed apps}."
+            exec sudo -- "$ROOT/debapps.sh" "$action" "$target"
         fi
         exec 9>/run/debapps.lock || return 1
         flock -n 9 || { print_message FAIL 'Another DebApps operation is active.'; return 1; }
@@ -183,7 +192,7 @@ menu() {
         fi
         case $((i - ${#groups[@]})) in
             0) browse managed 'Managed apps' ;;
-            1) batch update "${tracked[@]}"; pause_menu ;;
+            1) batch update all; pause_menu ;;
             2) batch check "${ids[@]}"; pause_menu ;;
             3) return 0 ;;
         esac
@@ -208,7 +217,7 @@ main() {
 
     esac
     if [[ $# == 2 && $1 == update && $2 == all ]]; then
-        refresh && batch update "${tracked[@]}"
+        refresh && batch update all
         return
     fi
     if [[ $# == 2 && $1 == category ]]; then
@@ -222,7 +231,7 @@ main() {
     fi
     if [[ $1 == update ]]; then
         refresh || return 1
-        managed "$2" || { print_message FAIL "Unmanaged app. Use sudo ./debapps.sh install $2 first."; return 1; }
+        managed "$2" || { print_message FAIL "Unmanaged app. Use ./debapps.sh install $2 first."; return 1; }
     fi
     batch "$1" "$2"
 }
